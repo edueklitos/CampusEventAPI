@@ -1,0 +1,46 @@
+
+ # Course: CMSC 440 Full-Stack Web Development
+ # Student: Carlos Eduardo Carbajal Garcia
+ # Instructor: Florin Tudose
+ # Date: 11/17/2026
+ 
+
+
+### 1. POST — Valid Request, Create Fall Career Fair (201 Created)
+POST http://localhost:8080/api/events
+Content-Type: application/json
+
+{
+  "name": "Fall Career Fair",
+  "location": "Room A"
+}
+
+
+### 2. POST — Invalid input (400 Bad Request)
+POST http://localhost:8080/api/events
+Content-Type: application/json
+
+{
+  "name": "",
+  "location": ""
+}
+
+
+### 3. POST — Duplicate event (400 Bad Request)
+# Expected error: Duplicate event
+POST http://localhost:8080/api/events
+Content-Type: application/json
+
+{
+  "name": "Fall Career Fair",
+  "location": "Room A"
+}
+
+
+### 4. GET — Nonexistent event (404 Not Found)
+GET http://localhost:8080/api/events/999
+
+
+
+
+
